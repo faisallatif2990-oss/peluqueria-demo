@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Peluqueria Mexico #1 — Barber & Family Salon, Wilmington CA</title>
+<meta name="description" content="Peluqueria Mexico #1 — barber and family salon in Wilmington, CA. Haircuts for men, women and kids, styling and colour. Book an appointment online." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  color-scheme: light dark;
+  --bg:#faf5ec; --bg2:#f1e8d8; --surface:#fffdf8; --ink:#17211b; --ink2:#43514a;
+  --line:#ddd2bd; --green:#175638; --green-deep:#0e2c1f; --red:#b3352c; --gold:#c98f2d;
+  --chip:#efe6d2; --shadow:0 18px 40px rgba(23,33,27,.14);
+  --radius:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0d130f; --bg2:#121a15; --surface:#16201a; --ink:#f0e9da; --ink2:#b7c0b4;
+    --line:#2b3a31; --green:#3f9e6e; --green-deep:#0a1f16; --red:#e0655a; --gold:#dda63f;
+    --chip:#1d2a22; --shadow:0 18px 40px rgba(0,0,0,.5);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Manrope",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--green)}
+h1,h2,h3{font-family:"Bitter",Georgia,serif;line-height:1.08;margin:0}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+
+/* ---------- header ---------- */
+header.site{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:16px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}
+.brand-mark{width:40px;height:40px;flex:none;border-radius:50%;background:repeating-linear-gradient(45deg,var(--red) 0 7px,#fff 7px 14px,var(--green) 14px 21px,#fff 21px 28px);border:2px solid var(--ink);position:relative}
+.brand-mark::after{content:"";position:absolute;inset:11px;background:var(--bg);border-radius:50%;border:2px solid var(--ink)}
+.brand b{font-family:"Bitter",serif;font-size:1.06rem;display:block;line-height:1.1}
+.brand span{font-size:.72rem;letter-spacing:.04em;color:var(--ink2);font-weight:700}
+nav.main{margin-left:auto;display:flex;gap:4px;align-items:center}
+nav.main a{color:var(--ink);text-decoration:none;font-weight:700;font-size:.92rem;padding:10px 12px;border-radius:10px}
+nav.main a:hover{background:var(--chip)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:999px;padding:12px 22px;font-weight:700;font-size:.95rem;text-decoration:none;transition:transform .15s ease,background .15s ease}
+.btn:active{transform:scale(.97)}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{background:var(--green-deep)}
+.btn-ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn-red{background:var(--red);color:#fff}
+@media(max-width:760px){nav.main a.hide-m{display:none}.hd{padding:10px 0}}
+@media(max-width:640px){
+  nav.main a{display:none}
+  nav.main a.btn{display:inline-flex;padding:10px 16px;font-size:.88rem}
+  .brand-mark{width:34px;height:34px}
+  .brand b{font-size:.94rem;white-space:nowrap}
+  .brand>span>span{display:none}
+  .hd{gap:10px}
+}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;background:var(--bg)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center;padding:48px 0 56px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.74rem;font-weight:700;letter-spacing:.02em;color:var(--red)}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--red)}
+.hero h1{font-size:clamp(2.5rem,6vw,4.3rem);font-weight:700;margin:14px 0 6px}
+.hero h1 em{font-style:normal;color:var(--green)}
+.hero .es{font-family:"Bitter",serif;font-style:italic;font-size:clamp(1.05rem,2.4vw,1.35rem);color:var(--ink2);margin:0 0 16px}
+.hero p.lede{font-size:1.06rem;color:var(--ink2);max-width:34rem;margin:0 0 22px}
+.rating-pill{display:inline-flex;align-items:center;gap:9px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 16px 8px 12px;font-weight:700;font-size:.9rem;box-shadow:var(--shadow);margin:0 0 24px}
+.stars{color:var(--gold);letter-spacing:2px;font-size:1rem}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero-addr{margin-top:20px;font-size:.92rem;color:var(--ink2);font-weight:600}
+.hero-addr a{font-weight:700}
+.stage{position:relative;min-height:440px}
+.stage .photo{position:absolute;inset:26px 0 0 34px;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);transform:rotate(1.6deg)}
+.stage .photo img{width:100%;height:100%;object-fit:cover}
+#pole3d{position:absolute;left:-14px;bottom:-8px;width:190px;height:340px;z-index:3;filter:drop-shadow(0 24px 22px rgba(10,25,18,.35))}
+.pole-css{position:absolute;left:16px;bottom:6px;width:88px;height:296px;z-index:2;border-radius:44px;
+  background:repeating-linear-gradient(48deg,var(--red) 0 17px,#fdfaf2 17px 34px,var(--green) 34px 51px,#fdfaf2 51px 68px);
+  background-size:100% 96px;animation:poleSlide 2.6s linear infinite;
+  box-shadow:inset -14px 0 22px rgba(0,0,0,.28),inset 10px 0 18px rgba(255,255,255,.35),0 24px 22px rgba(10,25,18,.30);
+  border:3px solid #cfd4d8}
+.pole-css::before,.pole-css::after{content:"";position:absolute;left:50%;transform:translateX(-50%);width:104px;height:30px;border-radius:50%;
+  background:linear-gradient(180deg,#f4f6f7,#aeb6bb 55%,#7e878d);border:2px solid #98a1a6}
+.pole-css::before{top:-17px}
+.pole-css::after{bottom:-17px}
+@keyframes poleSlide{to{background-position:0 96px}}
+@media (prefers-reduced-motion: reduce){.pole-css{animation:none}}
+.stage .badge3d{position:absolute;right:6px;top:0;z-index:4;background:var(--green-deep);color:#fdf8ec;border-radius:14px;padding:10px 14px;font-weight:700;font-size:.8rem;box-shadow:var(--shadow);transform:rotate(2deg)}
+.stage .badge3d small{display:block;font-weight:600;opacity:.75;font-size:.7rem;letter-spacing:.03em}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;padding:36px 0 46px}
+  .stage{min-height:380px}
+  #pole3d{width:150px;height:280px;left:-6px}
+}
+
+/* ---------- marquee ---------- */
+.marquee{background:var(--green-deep);color:#f3ecd9;overflow:hidden;padding:12px 0;border-block:3px solid var(--gold)}
+.marquee-track{display:flex;gap:0;width:max-content;animation:scrollX 30s linear infinite;font-family:"Bitter",serif;font-weight:700;font-size:1.02rem;white-space:nowrap}
+.marquee-track span{padding:0 18px}
+.marquee-track i{color:var(--gold);font-style:normal}
+@keyframes scrollX{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){.marquee-track{animation:none}}
+
+/* ---------- sections ---------- */
+section.blk{padding:64px 0}
+.sec-head{max-width:640px;margin-bottom:30px}
+.sec-head h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:700;margin:10px 0 10px}
+.sec-head p{color:var(--ink2);margin:0}
+.kicker{font-size:.74rem;font-weight:700;letter-spacing:.02em;color:var(--red)}
+
+/* services */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.svc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transform-style:preserve-3d;will-change:transform;box-shadow:0 6px 18px rgba(23,33,27,.06)}
+.svc .ph{height:190px;overflow:hidden}
+.svc .ph img{width:100%;height:100%;object-fit:cover}
+.svc .bd{padding:20px}
+.svc h3{font-size:1.22rem;font-weight:700;margin-bottom:6px}
+.svc p{color:var(--ink2);font-size:.93rem;margin:0 0 14px;min-height:2.7em}
+.svc .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tag{font-size:.72rem;font-weight:700;letter-spacing:.03em;background:var(--chip);border-radius:999px;padding:6px 11px;color:var(--ink2)}
+.book-link{background:none;border:none;color:var(--green);font-weight:700;font-size:.95rem;padding:8px 4px}
+.book-link:hover{text-decoration:underline}
+@media(max-width:900px){.svc-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.svc-grid{grid-template-columns:1fr}.svc p{min-height:0}}
+
+/* about */
+.about{background:var(--bg2);border-block:1px solid var(--line)}
+.about-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:36px;align-items:center}
+.about .ph{border-radius:24px;overflow:hidden;box-shadow:var(--shadow);transform:rotate(-1.4deg)}
+.about-panel{background:var(--green-deep);border-radius:24px;box-shadow:var(--shadow);transform:rotate(-1.4deg);min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:32px 24px;text-align:center;color:#f2ecdc}
+.about-panel .poles{display:flex;gap:20px;align-items:flex-end}
+.about-panel .mini-pole{width:44px;border-radius:22px;border:3px solid #cfd4d8;box-shadow:inset -7px 0 12px rgba(0,0,0,.3),inset 5px 0 10px rgba(255,255,255,.35);
+  background:repeating-linear-gradient(48deg,var(--red) 0 12px,#fdfaf2 12px 24px,var(--green) 24px 36px,#fdfaf2 36px 48px);background-size:100% 68px;animation:poleSlide 2.6s linear infinite}
+.about-panel .mini-pole.h1{height:190px}.about-panel .mini-pole.h2{height:240px}.about-panel .mini-pole.h3{height:160px}
+.about-panel .big{font-family:"Bitter",serif;font-size:1.65rem;font-weight:700;line-height:1.25}
+.about-panel .big em{font-style:normal;color:var(--gold)}
+.about-panel small{letter-spacing:.04em;font-weight:700;font-size:.72rem;color:#b9cbb2}
+@media (prefers-reduced-motion: reduce){.about-panel .mini-pole{animation:none}}
+.about h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:700;margin:10px 0 12px}
+.about p{color:var(--ink2);margin:0 0 14px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.fact b{display:block;font-family:"Bitter",serif;font-size:1.02rem}
+.fact span{font-size:.84rem;color:var(--ink2)}
+.socials{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.soc{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;font-size:.88rem;border-radius:999px;padding:11px 18px}
+.soc:hover{opacity:.88}
+@media(max-width:860px){.about-grid{grid-template-columns:1fr}}
+
+/* booking */
+.booking{background:var(--green-deep);color:#f2ecdc}
+.booking .kicker{color:var(--gold)}
+.booking .sec-head p{color:#c9d4c6}
+.book-card{background:var(--surface);color:var(--ink);border-radius:20px;padding:24px;box-shadow:var(--shadow)}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.step-dot{display:flex;align-items:center;gap:8px;font-size:.8rem;font-weight:700;color:var(--ink2)}
+.step-dot .n{width:26px;height:26px;border-radius:50%;background:var(--chip);display:grid;place-items:center;font-size:.8rem}
+.step-dot.on{color:var(--green)}
+.step-dot.on .n{background:var(--green);color:#fff}
+.step-dot.done .n{background:var(--gold);color:#fff}
+fieldset{border:none;margin:0 0 20px;padding:0}
+legend,.fld-label{font-family:"Bitter",serif;font-weight:700;font-size:1.08rem;margin-bottom:12px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 16px;font-weight:700;font-size:.9rem;min-height:44px}
+.chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.chip:disabled{opacity:.38;cursor:not-allowed;text-decoration:line-through}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.day{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:13px;padding:9px 2px;text-align:center;font-weight:700;font-size:.82rem;min-height:56px}
+.day small{display:block;font-size:.68rem;letter-spacing:.03em;color:var(--ink2);font-weight:700}
+.day b{font-size:1.05rem}
+.day[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.day[aria-pressed="true"] small{color:#dcead9}
+@media(max-width:560px){.days{grid-template-columns:repeat(4,1fr)}}
+.flds{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fld label{font-size:.82rem;font-weight:700;display:block;margin-bottom:6px}
+.fld input{width:100%;border:2px solid var(--line);border-radius:12px;padding:11px 13px;font:inherit;background:var(--surface);color:var(--ink)}
+.fld input:focus{outline:3px solid color-mix(in srgb,var(--gold) 55%,transparent);border-color:var(--gold)}
+@media(max-width:560px){.flds{grid-template-columns:1fr}}
+.err{display:none;background:#fbe9e7;color:#8f231b;border:1px solid #eec5c0;border-radius:12px;padding:11px 14px;font-weight:700;font-size:.9rem;margin-bottom:16px}
+@media (prefers-color-scheme: dark){.err{background:#3a1713;color:#f3b8b1;border-color:#6b2a23}}
+.err.show{display:block}
+.confirm{display:none;text-align:center;padding:10px 0 4px}
+.confirm.show{display:block}
+.confirm .tick{width:74px;height:74px;margin:0 auto 16px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:2rem}
+.confirm h3{font-size:1.5rem;margin-bottom:8px}
+.confirm p{color:var(--ink2);margin:0 auto 8px;max-width:26rem}
+.ref{font-family:"Bitter",serif;font-weight:700;font-size:1.3rem;letter-spacing:.06em;background:var(--chip);display:inline-block;border-radius:12px;padding:10px 22px;margin:10px 0 18px}
+.book-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+
+/* my appointments */
+.myapps{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 6px 18px rgba(23,33,27,.06)}
+.lookup{display:flex;gap:10px;flex-wrap:wrap}
+.lookup input{flex:1;min-width:210px;border:2px solid var(--line);border-radius:12px;padding:11px 13px;font:inherit;background:var(--surface);color:var(--ink)}
+.appt{border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:12px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.appt .when{font-family:"Bitter",serif;font-weight:700;font-size:1.02rem}
+.appt .meta{color:var(--ink2);font-size:.88rem}
+.appt .sp{margin-left:auto;display:flex;gap:8px;align-items:center}
+.pill{font-size:.72rem;font-weight:700;letter-spacing:.03em;border-radius:999px;padding:6px 11px;background:#e3efe2;color:#175638}
+@media (prefers-color-scheme: dark){.pill{background:#1d3325;color:#8fd0a8}}
+.pill.cancelled{background:#f6e3e1;color:#8f231b}
+.mini-btn{border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 15px;font-weight:700;font-size:.84rem}
+.mini-btn:hover{border-color:var(--red);color:var(--red)}
+.empty{color:var(--ink2);margin-top:14px}
+
+/* visit */
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.vcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.vcard h3{font-size:1.25rem;margin-bottom:10px}
+.vcard p{color:var(--ink2);margin:0 0 12px}
+.vcard address{font-style:normal;font-family:"Bitter",serif;font-size:1.15rem;font-weight:700;line-height:1.45;margin-bottom:16px}
+@media(max-width:760px){.visit-grid{grid-template-columns:1fr}}
+
+/* footer */
+footer.site{background:var(--green-deep);color:#cfdcc9;padding:44px 0 30px;margin-top:0}
+.ft{display:flex;gap:26px;flex-wrap:wrap;justify-content:space-between;align-items:flex-start}
+footer.site b{color:#fdf8ec;font-family:"Bitter",serif}
+footer.site a{color:#e9dfc4}
+.ft small{display:block;margin-top:16px;color:#93a58f}
+.owner-link{background:none;border:none;color:#e9dfc4;font-weight:700;text-decoration:underline;padding:10px 4px;font-size:.92rem}
+
+/* modal + dashboard */
+.overlay{position:fixed;inset:0;background:rgba(8,16,12,.62);display:none;place-items:center;z-index:80;padding:18px}
+.overlay.open{display:grid}
+.modal{background:var(--surface);color:var(--ink);border-radius:20px;padding:24px;width:100%;max-width:400px;box-shadow:var(--shadow)}
+.modal h3{font-size:1.35rem;margin-bottom:6px}
+.modal p{color:var(--ink2);font-size:.92rem;margin:0 0 16px}
+.modal input{width:100%;border:2px solid var(--line);border-radius:12px;padding:12px 13px;font:inherit;margin-bottom:12px;background:var(--surface);color:var(--ink)}
+.modal .row{display:flex;gap:10px;justify-content:flex-end}
+.dash{position:fixed;inset:0;background:var(--bg);z-index:70;overflow:auto;display:none}
+.dash.open{display:block}
+.dash-hd{position:sticky;top:0;background:var(--green-deep);color:#f2ecdc;padding:16px 0;z-index:2}
+.dash-hd .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.dash-hd h2{font-size:1.4rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.stat b{font-family:"Bitter",serif;font-size:2rem;display:block}
+.stat span{color:var(--ink2);font-size:.85rem;font-weight:700}
+@media(max-width:640px){.stats{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:20px}
+.panel h3{font-size:1.2rem;margin-bottom:12px}
+.panel .flds{margin-bottom:12px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);visibility:hidden;background:var(--ink);color:var(--bg);border-radius:999px;padding:12px 22px;font-weight:700;font-size:.9rem;z-index:120;transition:transform .3s ease,visibility .3s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0);visibility:visible}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap hd">
+    <a class="brand" href="#top" aria-label="Peluqueria Mexico #1 — home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span><b>Peluqueria Mexico #1</b><span>Barber · Family Salon</span></span>
+    </a>
+    <nav class="main" aria-label="Main">
+      <a class="hide-m" href="#services">Services</a>
+      <a class="hide-m" href="#about">About</a>
+      <a class="hide-m" href="#my-appointments">My Appointments</a>
+      <a class="btn btn-green" href="#book" style="padding:10px 18px">Book now</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Wilmington · California</span>
+        <h1>A sharp cut for <em>every</em> generation</h1>
+        <p class="es">Un buen corte para toda la familia.</p>
+        <div class="rating-pill" aria-label="Rated 4.2 out of 5 from 5 reviews">
+          <span class="stars" aria-hidden="true">★★★★☆</span> 4.2 · 5 reviews
+        </div>
+        <p class="lede">Peluqueria Mexico #1 is Wilmington's family barber and salon — men's cuts and fades, women's cuts and colour, and patient first haircuts for kids, all under one roof on E Anaheim Street.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-green" href="#book">Book an appointment</a>
+          <a class="btn btn-ghost" href="#services">See services</a>
+        </div>
+        <p class="hero-addr">445 E Anaheim St, Suite D, Wilmington, CA 90744 · <a href="https://www.google.com/maps/search/?api=1&query=Peluqueria+Mexico+%231+445+E+Anaheim+St+Wilmington+CA+90744" target="_blank" rel="noopener">Get directions</a></p>
+      </div>
+      <div class="stage" aria-hidden="false">
+        <div class="badge3d"><small>Live 3D</small>Drag the pole ↻</div>
+        <div class="photo"><img src="assets/hero.jpg" alt="A barber trimming a client's hair inside a warm, wood-panelled barbershop" fetchpriority="high" /></div>
+        <canvas id="pole3d" aria-label="A slowly turning 3D barber pole"></canvas>
+        <div class="pole-css" id="poleFallback" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack">
+      <span>Men's Cuts <i>✂</i></span><span>Fades <i>✂</i></span><span>Women's Cuts <i>✂</i></span><span>Kids' Cuts <i>✂</i></span><span>Styling <i>✂</i></span><span>Colour &amp; Highlights <i>✂</i></span><span>Beard Trims <i>✂</i></span>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="blk" id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Services</span>
+        <h2>One chair for him, one for her, one for the kids</h2>
+        <p>Every service starts with a quick chat about the look you want. Pick a service and book it right here — no account, no fuss.</p>
+      </div>
+      <div class="svc-grid" id="svcGrid"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="blk about" id="about">
+    <div class="wrap about-grid">
+      <div class="about-panel" aria-hidden="true">
+        <div class="poles"><span class="mini-pole h1"></span><span class="mini-pole h2"></span><span class="mini-pole h3"></span></div>
+        <div class="big">Cortes · Color · Estilo<br /><em>para toda la familia</em></div>
+        <small>Wilmington · California</small>
+      </div>
+      <div>
+        <span class="kicker">About the salon</span>
+        <h2>Run by Silvia Caldera, rooted in Wilmington</h2>
+        <p>Peluqueria Mexico #1 is a neighbourhood barber and family salon on E Anaheim Street in Wilmington, run by owner <strong>Silvia Caldera</strong>. It's the kind of place where dad gets a fade, mum gets her colour refreshed, and the kids get a patient cut of their own — all in one visit.</p>
+        <p>Follow the salon's latest cuts and styles on social media, or book your chair right here on the site.</p>
+        <div class="facts">
+          <div class="fact"><b>Family first</b><span>Men, women &amp; kids welcome</span></div>
+          <div class="fact"><b>4.2 ★ rated</b><span>From 5 customer reviews</span></div>
+          <div class="fact"><b>E Anaheim St</b><span>Suite D, Wilmington, CA 90744</span></div>
+          <div class="fact"><b>Book online</b><span>Right here, in under a minute</span></div>
+        </div>
+        <div class="socials">
+          <a class="soc" href="https://www.instagram.com/silvia_beuty_" target="_blank" rel="noopener">Instagram · @silvia_beuty_</a>
+          <a class="soc" href="https://www.facebook.com/search/top/?q=Peluqueria%20Mexico%20%231" target="_blank" rel="noopener">Facebook · Peluqueria Mexico #1</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section class="blk booking" id="book">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Book a chair</span>
+        <h2>Book in under a minute</h2>
+        <p>Choose your service, day and time, leave your name and number — you'll get a booking reference straight away.</p>
+      </div>
+      <div class="book-card">
+        <div class="steps" aria-hidden="true">
+          <span class="step-dot on" data-stepdot="1"><span class="n">1</span> Service</span>
+          <span class="step-dot" data-stepdot="2"><span class="n">2</span> Day &amp; time</span>
+          <span class="step-dot" data-stepdot="3"><span class="n">3</span> Your details</span>
+          <span class="step-dot" data-stepdot="4"><span class="n">✓</span> Confirmed</span>
+        </div>
+        <div class="err" id="bookErr" role="alert"></div>
+
+        <form id="bookForm" novalidate>
+          <fieldset>
+            <legend>1 · What are we doing?</legend>
+            <div class="chips" id="svcChips"></div>
+          </fieldset>
+          <fieldset>
+            <legend>2 · Pick a day</legend>
+            <div class="days" id="dayChips"></div>
+          </fieldset>
+          <fieldset>
+            <legend>3 · Pick a time</legend>
+            <div class="chips" id="timeChips"></div>
+          </fieldset>
+          <fieldset>
+            <legend>4 · Your details</legend>
+            <div class="flds">
+              <div class="fld"><label for="bkName">Your name</label><input id="bkName" type="text" autocomplete="name" placeholder="e.g. Maria Lopez" /></div>
+              <div class="fld"><label for="bkPhone">Mobile number</label><input id="bkPhone" type="tel" autocomplete="tel" placeholder="e.g. (310) 555-0142" /></div>
+            </div>
+          </fieldset>
+          <div class="book-actions">
+            <button class="btn btn-red" type="submit" style="font-size:1rem;padding:14px 30px">Confirm booking</button>
+            <button class="btn btn-ghost" type="button" id="resetBook">Start over</button>
+          </div>
+        </form>
+
+        <div class="confirm" id="bookConfirm" role="status">
+          <div class="tick" aria-hidden="true">✓</div>
+          <h3>You're booked in</h3>
+          <p id="confirmText"></p>
+          <div class="ref" id="confirmRef"></div>
+          <p>Keep your reference handy. You can find this booking any time under <a href="#my-appointments">My Appointments</a> using your mobile number.</p>
+          <div class="book-actions" style="justify-content:center">
+            <button class="btn btn-green" type="button" id="bookAnother">Book another</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MY APPOINTMENTS -->
+  <section class="blk" id="my-appointments">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">My Appointments</span>
+        <h2>Find your booking</h2>
+        <p>Type the mobile number you booked with and your appointments will show up here.</p>
+      </div>
+      <div class="myapps">
+        <form class="lookup" id="lookupForm">
+          <input id="lookupPhone" type="tel" autocomplete="tel" placeholder="Your mobile number" aria-label="Your mobile number" />
+          <button class="btn btn-green" type="submit">Find my appointments</button>
+        </form>
+        <div id="myList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section class="blk" style="padding-top:0">
+    <div class="wrap">
+      <div class="visit-grid">
+        <div class="vcard">
+          <h3>Find us</h3>
+          <address>Peluqueria Mexico #1<br />445 E Anaheim St, Suite D<br />Wilmington, CA 90744</address>
+          <a class="btn btn-green" href="https://www.google.com/maps/search/?api=1&query=Peluqueria+Mexico+%231+445+E+Anaheim+St+Wilmington+CA+90744" target="_blank" rel="noopener">Open in Google Maps</a>
+        </div>
+        <div class="vcard">
+          <h3>Talk to the salon</h3>
+          <p>The fastest way to reach Silvia and the team is a message on social media — send a DM and they'll come back to you.</p>
+          <div class="socials" style="margin-top:6px">
+            <a class="soc" href="https://www.instagram.com/silvia_beuty_" target="_blank" rel="noopener">Instagram · @silvia_beuty_</a>
+            <a class="soc" href="https://www.facebook.com/search/top/?q=Peluqueria%20Mexico%20%231" target="_blank" rel="noopener">Facebook page</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="ft">
+      <div>
+        <b>Peluqueria Mexico #1</b><br />
+        Barber &amp; family salon · Owner: Silvia Caldera<br />
+        445 E Anaheim St, Suite D, Wilmington, CA 90744
+      </div>
+      <div>
+        <a href="#services">Services</a> · <a href="#book">Book</a> · <a href="#my-appointments">My Appointments</a><br />
+        <a href="https://www.instagram.com/silvia_beuty_" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/search/top/?q=Peluqueria%20Mexico%20%231" target="_blank" rel="noopener">Facebook</a>
+      </div>
+      <div><button class="owner-link" id="ownerOpen" type="button">Owner Sign-In</button></div>
+    </div>
+    <small>© Peluqueria Mexico #1 · Wilmington, California</small>
+  </div>
+</footer>
+
+<!-- OWNER SIGN-IN -->
+<div class="overlay" id="ownerOverlay" role="dialog" aria-modal="true" aria-labelledby="ownerTitle">
+  <div class="modal">
+    <h3 id="ownerTitle">Owner sign-in</h3>
+    <p>Enter the owner access code to open the dashboard.</p>
+    <div class="err" id="ownerErr" role="alert"></div>
+    <form id="ownerForm">
+      <input id="ownerCode" type="password" inputmode="numeric" autocomplete="off" placeholder="Access code" aria-label="Owner access code" />
+      <div class="row">
+        <button class="btn btn-ghost" type="button" id="ownerCancel">Cancel</button>
+        <button class="btn btn-green" type="submit">Open dashboard</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- OWNER DASHBOARD -->
+<div class="dash" id="dash" aria-label="Owner dashboard">
+  <div class="dash-hd">
+    <div class="wrap">
+      <h2>Owner dashboard</h2>
+      <span style="opacity:.8;font-weight:600">Peluqueria Mexico #1</span>
+      <span style="margin-left:auto;display:flex;gap:10px">
+        <button class="btn btn-ghost" id="dashRefresh" type="button" style="color:#f2ecdc;border-color:#f2ecdc">Refresh</button>
+        <button class="btn btn-red" id="dashClose" type="button">Close</button>
+      </span>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><b id="stTotal">0</b><span>Total bookings</span></div>
+      <div class="stat"><b id="stToday">0</b><span>Bookings for today</span></div>
+      <div class="stat"><b id="stUpcoming">0</b><span>Upcoming bookings</span></div>
+    </div>
+    <div class="panel">
+      <h3>All appointments</h3>
+      <div id="dashList"></div>
+    </div>
+    <div class="panel">
+      <h3>Change owner access code</h3>
+      <p style="color:var(--ink2);margin:0 0 14px;font-size:.92rem">Set a new code for opening this dashboard. You'll need the current code to change it.</p>
+      <div class="err" id="codeErr" role="alert"></div>
+      <form id="codeForm">
+        <div class="flds">
+          <div class="fld"><label for="curCode">Current code</label><input id="curCode" type="password" inputmode="numeric" autocomplete="off" /></div>
+          <div class="fld"><label for="newCode">New code (4+ digits)</label><input id="newCode" type="password" inputmode="numeric" autocomplete="off" /></div>
+        </div>
+        <button class="btn btn-green" type="submit">Change code</button>
+      </form>
+    </div>
+    <p style="color:var(--ink2);font-size:.85rem;padding-bottom:34px">Bookings shown here are the ones made on this device during this visit.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+"use strict";
+/* =============== data =============== */
+var SERVICES=[
+ {id:"men",   name:"Men's Haircut & Fade", img:"assets/cut-men.webp", alt:"A barber giving a client a fresh cut with clippers and comb", tag:"Barber chair", blurb:"Classic cuts, skin fades, tapers and clean-ups — finished with a straight-razor edge."},
+ {id:"women", name:"Women's Cut & Style", img:"assets/cut-women.jpg", alt:"A stylist shaping a woman's layered cut in the salon", tag:"Salon chair", blurb:"Layers, bobs, long cuts and trims, shaped to your hair and finished with a style."},
+ {id:"kids",  name:"Kids' Haircuts", img:"assets/cut-kids.webp", alt:"A young boy smiling during his haircut at the barber", tag:"Family", blurb:"Patient, friendly cuts for little ones — first haircuts very welcome."},
+ {id:"style", name:"Styling & Blowout", img:"assets/styling.webp", alt:"A stylist blow-drying and brushing a client's hair", tag:"Styling", blurb:"Blowouts, curls and occasion styling that hold from morning to night."},
+ {id:"colour",name:"Colour & Highlights", img:"assets/colour.jpg", alt:"Freshly coloured hair with caramel highlights shown from behind", tag:"Colour bar", blurb:"Full colour, highlights and grey coverage, mixed for your skin tone and style."},
+ {id:"beard", name:"Beard Trim & Shave", img:"assets/hero.jpg", alt:"A barber at work in the shop", tag:"Barber chair", blurb:"Beard shaping, hot-towel finishes and clean shaves to complete the look."}
+];
+var TIMES=["9:00 AM","9:45 AM","10:30 AM","11:15 AM","12:00 PM","12:45 PM","1:30 PM","2:15 PM","3:00 PM","3:45 PM","4:30 PM","5:15 PM","6:00 PM"];
+
+/* in-memory store for this visit */
+var bookings=[]; /* {ref,service,serviceName,dateISO,dateLabel,time,name,phone,status} */
+var sel={service:null,day:null,time:null};
+
+/* owner code: stored only as SHA-256 fingerprint */
+var ownerHash="03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4";
+function sha256(str){
+  if(window.crypto&&crypto.subtle){
+    return crypto.subtle.digest("SHA-256",new TextEncoder().encode(str)).then(function(buf){
+      return Array.prototype.map.call(new Uint8Array(buf),function(b){return ("0"+b.toString(16)).slice(-2);}).join("");
+    });
+  }
+  return Promise.reject(new Error("no subtle crypto"));
+}
+
+/* =============== helpers =============== */
+function $(id){return document.getElementById(id);}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show");},2600);}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function fmtDay(d){return d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});}
+function todayISO(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);}
+function takenSeed(str){var h=0;for(var i=0;i<str.length;i++){h=(h*31+str.charCodeAt(i))>>>0;}return h;}
+function isTaken(dateISO,time){return takenSeed(dateISO+time)%5===0;}
+function isBooked(dateISO,time){return bookings.some(function(b){return b.status==="Confirmed"&&b.dateISO===dateISO&&b.time===time;});}
+
+/* =============== services grid + tilt =============== */
+var grid=$("svcGrid");
+SERVICES.forEach(function(s){
+  var card=document.createElement("article");card.className="svc";
+  card.innerHTML='<div class="ph"><img src="'+s.img+'" alt="'+esc(s.alt)+'" loading="lazy" /></div>'+
+    '<div class="bd"><h3>'+esc(s.name)+'</h3><p>'+esc(s.blurb)+'</p>'+
+    '<div class="row"><span class="tag">'+esc(s.tag)+'</span>'+
+    '<button class="book-link" type="button" data-book="'+s.id+'">Book this →</button></div></div>';
+  grid.appendChild(card);
+});
+grid.addEventListener("click",function(e){
+  var b=e.target.closest("[data-book]");if(!b)return;
+  pickService(b.getAttribute("data-book"));
+  document.getElementById("book").scrollIntoView({behavior:"smooth"});
+});
+/* 3D tilt on service cards (pointer devices only) */
+if(window.matchMedia("(pointer:fine)").matches){
+  document.querySelectorAll(".svc").forEach(function(card){
+    card.addEventListener("pointermove",function(e){
+      var r=card.getBoundingClientRect();
+      var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+      card.style.transform="perspective(900px) rotateY("+(x*7)+"deg) rotateX("+(-y*7)+"deg) translateY(-3px)";
+    });
+    card.addEventListener("pointerleave",function(){card.style.transform="";});
+  });
+}
+
+/* =============== booking =============== */
+var svcChips=$("svcChips"),dayChips=$("dayChips"),timeChips=$("timeChips");
+SERVICES.forEach(function(s){
+  var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=s.name;
+  b.setAttribute("aria-pressed","false");b.dataset.id=s.id;
+  b.addEventListener("click",function(){pickService(s.id);});
+  svcChips.appendChild(b);
+});
+function pickService(id){
+  sel.service=id;
+  Array.prototype.forEach.call(svcChips.children,function(c){c.setAttribute("aria-pressed",c.dataset.id===id?"true":"false");});
+  markSteps();
+}
+var days=[];
+for(var i=0;i<14;i++){var d=new Date();d.setDate(d.getDate()+i);days.push(d);}
+days.forEach(function(d,idx){
+  var iso=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);
+  var b=document.createElement("button");b.type="button";b.className="day";b.dataset.iso=iso;
+  b.setAttribute("aria-pressed","false");
+  b.innerHTML="<small>"+(idx===0?"Today":d.toLocaleDateString("en-US",{weekday:"short"}))+"</small><b>"+d.getDate()+"</b><br/>"+d.toLocaleDateString("en-US",{month:"short"});
+  b.addEventListener("click",function(){pickDay(iso);});
+  dayChips.appendChild(b);
+});
+function pickDay(iso){
+  sel.day=iso;sel.time=null;
+  Array.prototype.forEach.call(dayChips.children,function(c){c.setAttribute("aria-pressed",c.dataset.iso===iso?"true":"false");});
+  renderTimes();markSteps();
+}
+function renderTimes(){
+  timeChips.innerHTML="";
+  if(!sel.day){timeChips.innerHTML='<span style="color:var(--ink2);font-weight:600">Pick a day first — times will appear here.</span>';return;}
+  TIMES.forEach(function(t){
+    var dis=isTaken(sel.day,t)||isBooked(sel.day,t);
+    var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=t;
+    b.setAttribute("aria-pressed",sel.time===t?"true":"false");b.disabled=dis;
+    b.addEventListener("click",function(){sel.time=t;renderTimes();markSteps();});
+    timeChips.appendChild(b);
+  });
+}
+renderTimes();
+function markSteps(){
+  var dots=document.querySelectorAll("[data-stepdot]");
+  var stage=sel.service?(sel.day&&sel.time?3:2):1;
+  dots.forEach(function(dt){
+    var n=+dt.getAttribute("data-stepdot");
+    dt.classList.toggle("on",n===stage);
+    dt.classList.toggle("done",n<stage);
+  });
+}
+function showErr(msg){var e=$("bookErr");e.textContent=msg;e.classList.add("show");e.scrollIntoView({behavior:"smooth",block:"center"});}
+function hideErr(){$("bookErr").classList.remove("show");}
+$("bookForm").addEventListener("submit",function(ev){
+  ev.preventDefault();hideErr();
+  var name=$("bkName").value.trim(),phone=$("bkPhone").value.trim();
+  if(!sel.service)return showErr("Please choose a service first.");
+  if(!sel.day)return showErr("Please pick a day for your appointment.");
+  if(!sel.time)return showErr("Please pick a time.");
+  if(name.length<2)return showErr("Please add your name so we know who the chair is for.");
+  if(phone.replace(/\D/g,"").length<7)return showErr("Please add a valid mobile number so the salon can reach you.");
+  var svc=SERVICES.filter(function(s){return s.id===sel.service;})[0];
+  var dayObj=days.filter(function(d){var iso=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);return iso===sel.day;})[0];
+  var ref="PM1-"+Math.random().toString(36).slice(2,7).toUpperCase();
+  var bk={ref:ref,service:sel.service,serviceName:svc.name,dateISO:sel.day,dateLabel:fmtDay(dayObj),time:sel.time,name:name,phone:phone,status:"Confirmed"};
+  bookings.push(bk);
+  $("bookForm").style.display="none";
+  $("confirmText").textContent=bk.serviceName+" · "+bk.dateLabel+" at "+bk.time+" · for "+bk.name+".";
+  $("confirmRef").textContent="Reference: "+ref;
+  $("bookConfirm").classList.add("show");
+  document.querySelectorAll("[data-stepdot]").forEach(function(dt){dt.classList.remove("on");dt.classList.add("done");});
+  $("lookupPhone").value=phone;renderMyList(phone);
+  toast("Booking confirmed — "+ref);
+});
+function resetBooking(){
+  sel={service:null,day:null,time:null};
+  Array.prototype.forEach.call(svcChips.children,function(c){c.setAttribute("aria-pressed","false");});
+  Array.prototype.forEach.call(dayChips.children,function(c){c.setAttribute("aria-pressed","false");});
+  renderTimes();markSteps();hideErr();
+  $("bkName").value="";$("bkPhone").value="";
+  $("bookConfirm").classList.remove("show");
+  $("bookForm").style.display="";
+}
+$("resetBook").addEventListener("click",resetBooking);
+$("bookAnother").addEventListener("click",resetBooking);
+
+/* =============== my appointments =============== */
+function apptHTML(b,withCancel){
+  return '<div class="appt"><div><div class="when">'+esc(b.dateLabel)+" · "+esc(b.time)+'</div>'+
+   '<div class="meta">'+esc(b.serviceName)+" · "+esc(b.name)+" · Ref "+esc(b.ref)+'</div></div>'+
+   '<div class="sp"><span class="pill'+(b.status==="Cancelled"?" cancelled":"")+'">'+esc(b.status)+'</span>'+
+   (withCancel&&b.status==="Confirmed"?'<button class="mini-btn" type="button" data-cancel="'+esc(b.ref)+'">Cancel</button>':"")+'</div></div>';
+}
+function renderMyList(phone){
+  var box=$("myList");
+  var mine=bookings.filter(function(b){return b.phone.replace(/\D/g,"")===phone.replace(/\D/g,"");});
+  if(!mine.length){box.innerHTML='<p class="empty">No bookings found for that number yet. Book above and they will appear here.</p>';return;}
+  box.innerHTML=mine.map(function(b){return apptHTML(b,true);}).join("");
+}
+$("lookupForm").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var p=$("lookupPhone").value.trim();
+  if(p.replace(/\D/g,"").length<7){$("myList").innerHTML='<p class="empty">Please enter the mobile number you booked with.</p>';return;}
+  renderMyList(p);
+});
+$("myList").addEventListener("click",function(e){
+  var b=e.target.closest("[data-cancel]");if(!b)return;
+  var bk=bookings.filter(function(x){return x.ref===b.getAttribute("data-cancel");})[0];
+  if(bk){bk.status="Cancelled";renderMyList($("lookupPhone").value);renderTimes();toast("Booking "+bk.ref+" cancelled");}
+});
+$("myList").innerHTML='<p class="empty">Your bookings will appear here once you have made one.</p>';
+
+/* =============== owner sign-in + dashboard =============== */
+$("ownerOpen").addEventListener("click",function(){$("ownerOverlay").classList.add("open");$("ownerCode").focus();});
+$("ownerCancel").addEventListener("click",function(){$("ownerOverlay").classList.remove("open");});
+$("ownerForm").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var code=$("ownerCode").value.trim();
+  sha256(code).then(function(h){
+    if(h===ownerHash){
+      $("ownerOverlay").classList.remove("open");$("ownerCode").value="";
+      $("ownerErr").classList.remove("show");
+      openDash();
+    }else{
+      var e=$("ownerErr");e.textContent="That code doesn't match. Please try again.";e.classList.add("show");
+    }
+  }).catch(function(){var e=$("ownerErr");e.textContent="Sign-in isn't available in this browser.";e.classList.add("show");});
+});
+function openDash(){renderDash();$("dash").classList.add("open");document.body.style.overflow="hidden";}
+function closeDash(){$("dash").classList.remove("open");document.body.style.overflow="";}
+$("dashClose").addEventListener("click",closeDash);
+$("dashRefresh").addEventListener("click",function(){renderDash();toast("Dashboard refreshed");});
+function renderDash(){
+  var t=todayISO();
+  var active=bookings.filter(function(b){return b.status==="Confirmed";});
+  $("stTotal").textContent=bookings.length;
+  $("stToday").textContent=active.filter(function(b){return b.dateISO===t;}).length;
+  $("stUpcoming").textContent=active.filter(function(b){return b.dateISO>=t;}).length;
+  var box=$("dashList");
+  if(!bookings.length){box.innerHTML='<p class="empty">No bookings yet. New bookings made on this site will appear here.</p>';return;}
+  box.innerHTML=bookings.slice().reverse().map(function(b){return apptHTML(b,true);}).join("");
+}
+$("dashList").addEventListener("click",function(e){
+  var b=e.target.closest("[data-cancel]");if(!b)return;
+  var bk=bookings.filter(function(x){return x.ref===b.getAttribute("data-cancel");})[0];
+  if(bk){bk.status="Cancelled";renderDash();renderTimes();toast("Booking "+bk.ref+" cancelled");}
+});
+$("codeForm").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var cur=$("curCode").value.trim(),nw=$("newCode").value.trim();
+  var e=$("codeErr");
+  if(nw.length<4){e.textContent="The new code needs at least 4 characters.";e.classList.add("show");return;}
+  sha256(cur).then(function(h){
+    if(h!==ownerHash){e.textContent="The current code doesn't match.";e.classList.add("show");return;}
+    return sha256(nw).then(function(nh){
+      ownerHash=nh;e.classList.remove("show");
+      $("curCode").value="";$("newCode").value="";
+      toast("Owner access code changed");
+    });
+  });
+});
+
+/* =============== marquee duplicate =============== */
+var mt=$("marqueeTrack");mt.innerHTML+=mt.innerHTML;
+
+/* =============== 3D barber pole (Three.js) =============== */
+function initPole(){
+  var canvas=$("pole3d");
+  if(!window.THREE){canvas.style.display="none";$("poleFallback").style.display="block";return;}
+  var renderer;
+  try{renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true});}
+  catch(err){canvas.style.display="none";$("poleFallback").style.display="block";return;}
+  $("poleFallback").style.display="none";
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  var W=canvas.clientWidth||190,H=canvas.clientHeight||340;
+  renderer.setSize(W,H,false);
+  var scene=new THREE.Scene();
+  var cam=new THREE.PerspectiveCamera(38,W/H,.1,100);cam.position.set(0,.2,7.2);
+  scene.add(new THREE.AmbientLight(0xffffff,.75));
+  var key=new THREE.DirectionalLight(0xfff2d8,1.1);key.position.set(3,4,5);scene.add(key);
+  var fill=new THREE.DirectionalLight(0xbcd7ff,.45);fill.position.set(-4,-1,3);scene.add(fill);
+
+  /* spiral stripe texture painted on a canvas */
+  var tc=document.createElement("canvas");tc.width=256;tc.height=256;
+  var g=tc.getContext("2d");
+  g.fillStyle="#f7f3e8";g.fillRect(0,0,256,256);
+  var cols=["#b3352c","#f7f3e8","#175638","#f7f3e8"];
+  g.save();g.translate(128,128);g.rotate(-0.5);g.translate(-128,-128);
+  for(var i=-4;i<10;i++){g.fillStyle=cols[((i%4)+4)%4];g.fillRect(-80,i*36,416,18);}
+  g.restore();
+  var tex=new THREE.CanvasTexture(tc);
+  tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(2,1);
+
+  var pole=new THREE.Group();
+  var glass=new THREE.Mesh(
+    new THREE.CylinderGeometry(.92,.92,3.5,40,1,true),
+    new THREE.MeshPhongMaterial({map:tex,shininess:70,specular:0x888888})
+  );
+  pole.add(glass);
+  var chrome=new THREE.MeshStandardMaterial({color:0xd9dee2,metalness:.95,roughness:.22});
+  var capTop=new THREE.Mesh(new THREE.SphereGeometry(.98,32,18,0,Math.PI*2,0,Math.PI/2),chrome);capTop.position.y=1.75;pole.add(capTop);
+  var capBot=new THREE.Mesh(new THREE.SphereGeometry(.98,32,18,0,Math.PI*2,Math.PI/2,Math.PI/2),chrome);capBot.position.y=-1.75;pole.add(capBot);
+  var ringT=new THREE.Mesh(new THREE.CylinderGeometry(1.02,1.02,.22,40),chrome);ringT.position.y=1.86;pole.add(ringT);
+  var ringB=ringT.clone();ringB.position.y=-1.86;pole.add(ringB);
+  var finial=new THREE.Mesh(new THREE.SphereGeometry(.3,20,14),chrome);finial.position.y=2.25;pole.add(finial);
+  pole.rotation.z=.06;
+  scene.add(pole);
+
+  var targetRX=0,targetRY=0,dragging=false,px=0,py=0,velY=.012;
+  function down(x,y){dragging=true;px=x;py=y;}
+  function move(x,y){
+    if(!dragging)return;
+    targetRY+=(x-px)*.012;targetRX+=(y-py)*.008;
+    targetRX=Math.max(-.5,Math.min(.5,targetRX));
+    px=x;py=y;
+  }
+  function up(){dragging=false;}
+  canvas.addEventListener("pointerdown",function(e){down(e.clientX,e.clientY);canvas.setPointerCapture(e.pointerId);});
+  canvas.addEventListener("pointermove",function(e){move(e.clientX,e.clientY);});
+  canvas.addEventListener("pointerup",up);canvas.addEventListener("pointercancel",up);
+  canvas.style.touchAction="pan-y";canvas.style.cursor="grab";
+
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var t0=performance.now();
+  function tick(now){
+    requestAnimationFrame(tick);
+    var t=(now-t0)/1000;
+    if(!dragging){targetRY+= velY*(reduce?.15:1);}
+    pole.rotation.y+=(targetRY-pole.rotation.y)*.08;
+    pole.rotation.x+=(targetRX-pole.rotation.x)*.08;
+    pole.position.y=Math.sin(t*1.3)*.09;
+    tex.offset.y-= reduce?0.0006:0.0035; /* stripes travel — the classic pole illusion */
+    renderer.render(scene,cam);
+  }
+  requestAnimationFrame(tick);
+  window.addEventListener("resize",function(){
+    var w=canvas.clientWidth,h=canvas.clientHeight;
+    if(w&&h){renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+  });
+}
+if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",initPole);}else{initPole();}
+})();
+</script>
+</body>
+</html>
